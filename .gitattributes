@@ -1,4 +1,7 @@
 index.html -text
+offline.html -text
+m.html -text
+*.webp binary
 *.md text eol=lf
 *.jpg binary
 *.png binary

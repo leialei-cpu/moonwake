@@ -2,7 +2,9 @@
 
 让六轮月亮同时变圆，为星鲸引航。
 
-**[开始游戏](https://leialei-cpu.github.io/moonwake/)**　·　[观看 29 秒解谜短片](https://leialei-cpu.github.io/moonwake/media/moonwake.mp4)　·　[收藏星鲸壁纸](media/wallpaper.png)
+**[手机轻量版](https://leialei-cpu.github.io/moonwake/m.html)**　·　[完整版](https://leialei-cpu.github.io/moonwake/)　·　[观看 29 秒解谜短片](https://leialei-cpu.github.io/moonwake/media/moonwake.mp4)　·　[收藏星鲸壁纸](media/wallpaper.png)
+
+在微信里打开较慢时，点「手机轻量版」就能直接玩六关，无需下载插画。也可以把链接复制到手机浏览器的地址栏打开。两个版本在同一浏览器里共享通关记录。
 
 [![月海归航第一夜，六轮月亮环绕星鲸](media/preview.jpg)](https://leialei-cpu.github.io/moonwake/)
 
@@ -38,4 +40,4 @@
 
 ## 离线游玩
 
-下载 [index.html](https://github.com/leialei-cpu/moonwake/raw/refs/heads/main/index.html)，用浏览器打开就能玩。插画、动画、音乐合成和求解逻辑都在这个文件里，无需安装依赖。通关记录保存在当前浏览器中。
+下载 [offline.html](https://github.com/leialei-cpu/moonwake/raw/refs/heads/main/offline.html)，用浏览器打开就能玩。插画、动画、音乐合成和求解逻辑都在这个文件里，无需安装依赖。离线版的通关记录单独保存在本机。
