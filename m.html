@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071528">
+<title>月海归航 · 轻量版</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#051325;color:#deeffa;font:15px/1.5 "PingFang SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%}
+main{background:radial-gradient(ellipse at 60% 38%,#155177,transparent 51%),linear-gradient(#050f20,#0a243f 54%,#061528 73%,#040e1d)}
+article{width:92%;max-width:450px;min-height:100vh;min-height:100svh;margin:auto;display:flex;flex-direction:column;justify-content:space-evenly;text-align:center}
+header,section,nav{display:flex;align-items:center;justify-content:space-between}
+header{padding:10px 0 3px}
+h1{margin:0;color:#ffe4ae;font:600 25px/1.5 "Songti SC",serif;letter-spacing:.14em}
+button,select,a{color:inherit;background:none;border:0;padding:0;cursor:pointer;font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+label{position:relative}
+select{appearance:none;-webkit-appearance:none;padding:10px 22px 10px 6px;color:#ffe3aa}
+option{background:#071a30}
+label:after{content:"";position:absolute;top:40%;right:4px;border:solid #ffda93;border-width:0 1px 1px 0;padding:3px;transform:rotate(45deg);pointer-events:none}
+#bay{position:relative;width:100%;max-width:51vh;margin:0 auto}
+#sky{display:block;width:100%;height:auto;overflow:visible}
+.moon{position:absolute;width:17%;height:17%;margin:-8.5% 0 0 -8.5%;border-radius:50%;font:14px Georgia,serif;box-shadow:0 0 0 1px #93bbcd}
+.moon b{position:absolute;left:50%;bottom:-8px;margin-left:-10px;background:#081d31;line-height:18px;width:20px;border-radius:50%;border:1px solid #bcdced;font-weight:400}
+i{display:inline-block;border-radius:50%;box-shadow:0 0 12px #5fb2db,inset 0 0 5px #78bae0;border:1px solid #6d9dbb;vertical-align:middle;width:20px;height:20px;background:radial-gradient(ellipse at 30% 35%,#244b6b,#06172c)}
+.moon i{position:absolute;top:9%;left:9%;width:82%;height:82%}
+.p1 i{background:linear-gradient(90deg,#123150 48%,#d6f9ff 51%,#92c7e6)}
+.p2 i{background:radial-gradient(ellipse at 65% 40%,#fffce1,#ffe7a3 60%,#ffbb58);border-color:#ffe2a2;box-shadow:0 0 23px #f5bd57,inset 0 0 6px #ffa754}
+.p2,.p2 b{border-color:#ffdc92;color:#ffdda1}
+.moon.p2{box-shadow:0 0 0 1px #ffdfa0}
+.moon:active i{transform:scale(.85)}
+.mark:after{content:"";position:absolute;left:-13%;right:-13%;top:-13%;bottom:-13%;border-radius:100%;border:2px dashed #ffda7f}
+h2{font:600 18px/1.5 "Songti SC",serif;letter-spacing:.04em;color:#fff3d9;margin:12px 0 3px}
+p{margin:0;font-size:14px;color:#bfd8e8}
+#cycle{display:flex;align-items:center;justify-content:space-around;padding:12px 5%;font-size:14px}
+#cycle i{margin-right:6px}
+#cycle em{font-style:normal;color:#9ec6d8}
+#cycle .p2{color:#ffda91}
+section{border-top:1px solid rgba(202,223,255,.25);font-size:14px;padding:9px 3px}
+strong{color:#ffe3a6;font:24px/1.2 Georgia,serif;padding:0 5px}
+nav button{background:#0b2842;border:1px solid #4c718a;border-radius:7px;height:46px;width:26%}
+button:disabled:not(.moon){opacity:.53}
+nav button:active{background:#175171}
+#hint,#next{width:42%;background:linear-gradient(125deg,#ffe8b9,#ecbe7e);color:#0b1b2f;border-color:#ffe3a0;font-weight:600}
+#next,.solved #hint{display:none}
+.solved #next{display:block}
+.solved h2,#note.tip{color:#ffda91}
+a{font-size:13px;color:#c4d9e8;text-decoration:none;padding:12px 4px;display:inline-block}
+footer{color:#809eb7;font-size:13px}
+@media(max-height:640px),(max-width:350px){
+header{padding:1px 0}h1{font-size:21px}select{font-size:14px}
+#bay{max-width:49vh;min-width:251px}h2{font-size:16px;margin:8px 0 1px}p{font-size:13px}
+#cycle{padding:9px 1%;font-size:13px}section{padding:5px}nav button{height:41px}a{padding:8px 3px}
+}
+@media(min-width:590px) and (max-height:510px){
+article{max-width:870px;position:relative;display:flex;align-items:flex-end;justify-content:space-around}
+#bay{position:absolute;width:48%;max-width:93vh;left:24%;top:50%;transform:translate(-50%,-50%)}
+article>div,header,nav,section,footer{width:50%}#cycle{padding:5px 3px}h2{margin:5px 0}p{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+@keyframes swim{50%{transform:translate(0,-4px)}}
+#whale{animation:swim 5s ease-in-out infinite}
+}
+</style>
+<main><article>
+<header><h1>月海归航</h1><label><select id="chapters" aria-label="选关">
+<option value="0">第一夜 · 潮生</option><option value="1">第二夜 · 悬灯</option><option value="2">第三夜 · 借光</option><option value="3">第四夜 · 回声</option><option value="4">第五夜 · 长夜</option><option value="5">第六夜 · 归港</option>
+</select></label></header>
+<noscript>请用手机浏览器打开本页并允许 JavaScript。</noscript>
+<div id="bay">
+<svg id="sky" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="blue" x2=".25" y2="1"><stop stop-color="#94ffff"/><stop offset=".4" stop-color="#24c4e9"/><stop offset="1" stop-color="#1162ac"/></linearGradient>
+<path id="s" d="M0-6Q0 0 4 0Q0 0 0 6Q0 0-4 0Q0 0 0-6" fill="#fff4c3"/>
+<pattern id="stars" width="119" height="97" patternUnits="userSpaceOnUse" patternTransform="rotate(14)">
+<path fill="none" stroke="#c1eaff" stroke-width="1.6" stroke-linecap="round" d="M9 17h0M16 63h0M79 30h0M91 89h0M113 54h0M63 72h0M36 45h0"/>
+</pattern>
+<linearGradient id="edge"><stop stop-color="black"/><stop offset=".17" stop-color="white"/><stop offset=".83" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+<mask id="fade"><path fill="url(#edge)" d="M0 0h360v360H0z"/></mask>
+</defs>
+<path fill="url(#stars)" opacity=".58" d="M0 0H360V274H0z"/>
+<g mask="url(#fade)">
+<path fill="#184063" d="M0 256l19-14 15 10 17-26 8 11 31-57 15 27 12-12 25 35 23-13 13 19 17-9 21 20 30-31 10 15 11-27 29 21 30-46 11 34 23-26v79H0"/>
+<path fill="#0b2847" d="M0 205l26 23 9-11 18 24 23-3 18 14 25-13 13 12 25-6 35 21 57-23 40 9 36-35 10 4 25-20v73H0"/>
+<g stroke="#76d5e7" opacity=".6"><path d="M0 274h360M31 281h71m122 0h127M68 295h57m111 0h41M34 307h36m150 0h18M99 315h24m161-30h49M56 319h17M247 323h28"/></g>
+</g>
+<g fill="none" stroke="#edcc8e" stroke-width=".85">
+<circle cx="180" cy="180" r="151" opacity=".7"/><circle cx="180" cy="180" r="146" stroke-dasharray="1 6"/><circle cx="180" cy="180" r="136"/><circle cx="180" cy="180" r="111" stroke-dasharray="1 3" opacity=".68"/>
+<ellipse cx="180" cy="180" rx="113" ry="38" transform="rotate(-27 180 180)" opacity=".68"/>
+</g>
+<g xmlns:xlink="http://www.w3.org/1999/xlink">
+<use xlink:href="#s" x="112" y="62"/><use xlink:href="#s" x="248" y="62"/><use xlink:href="#s" x="316" y="180"/><use xlink:href="#s" x="248" y="298"/><use xlink:href="#s" x="112" y="298"/><use xlink:href="#s" x="44" y="180"/>
+<g id="whale">
+<g fill="url(#blue)" stroke="#9cfaff" stroke-width="1.2" stroke-linejoin="round">
+<path d="M201 182q31 23 42 49-21-5-40-28"/>
+<path d="M115 197q-8-5-15-18-20-2-23-19 18 3 26 14 3-22 23-31-1 23-18 36 3 9 14 10 10 2 28-6 4-8-3-19 10 1 17 7 61-47 104-36 23 6-4 39-60 74-149 23Z"/>
+<path fill="#c8f6ff" d="M273 137q17 14-17 45-34 30-76 31 61-36 79-66 7-10 14-10"/>
+<path d="M211 193q-11 26-45 35l-41 6q31-22 65-41"/>
+</g>
+<path d="M252 159q-14 30-52 49m60-54q-9 27-43 48m51-55q-4 24-29 45m-113 3 26-4 39-24 23-4 22-15" fill="none" stroke="#1b6592" stroke-width="1.3"/>
+<circle cx="232" cy="166" r="2" fill="#071c2d" stroke="#ffe4a1"/>
+<path d="M126 195l26-4 39-24 23-4 22-15" fill="none" stroke="#ffeaab"/>
+<use xlink:href="#s" x="152" y="191"/><use xlink:href="#s" x="191" y="167"/><use xlink:href="#s" x="214" y="163"/><use xlink:href="#s" x="236" y="148"/>
+<path d="M135 193h0m17-6h0m18 12h0m-3-13h0m29-9h0m-22 40h0m-16 7h0m47-49h0m14-20h0m23-6h0m7 7h0m5-12h0" stroke="#fcffd8" stroke-width="2" stroke-linecap="round"/>
+</g>
+<use xlink:href="#s" x="138" y="114"/>
+</g>
+</svg>
+<button id="m1" class="moon p2" style="left:50%;top:12%"><i></i><b>1</b></button>
+<button id="m2" class="moon p1" style="left:83%;top:31%"><i></i><b>2</b></button>
+<button id="m3" class="moon p0" style="left:83%;top:69%"><i></i><b>3</b></button>
+<button id="m4" class="moon p2" style="left:50%;top:88%"><i></i><b>4</b></button>
+<button id="m5" class="moon p0" style="left:17%;top:69%"><i></i><b>5</b></button>
+<button id="m6" class="moon p1" style="left:17%;top:31%"><i></i><b>6</b></button>
+</div>
+<div aria-live="polite"><h2 id="goal">让六轮月同时变圆，为星鲸引航。</h2>
+<p id="note">点一轮月，它和左右两轮各前进一相。</p></div>
+<div id="cycle"><span><i></i>暗月</span><em>→</em><span class="p1"><i></i>半月</span><em>→</em><span class="p2"><i></i>满月</span><em>↺</em></div>
+<section><span>已用<strong id="steps">0</strong>步</span><span><span id="rem">最少还需</span><strong id="distance">3</strong>步</span></section>
+<nav><button id="undo" disabled>撤销</button><button id="restart">重来</button><button id="hint">✧ 提示一步</button><button id="next">下一夜 ›</button></nav>
+<footer>轻量版　·　<a href="./?v=2">打开完整版 ›</a></footer>
+</article></main>
+<script>
+(function(){
+var boards=['210201','101010','220221','012021','000000','010212'],goal='222222',q=[goal],d={222222:0},j,i,state,level,moves,help;
+function el(id){return document.getElementById(id)}
+function text(id,t){el(id).textContent=t}
+function move(s,k,n){
+ var a=s.split(''),l;
+ for(l=k+5;l<=k+7;l++)a[l%6]=(+a[l%6]+n)%3;
+ return a.join('')
+}
+for(j=0;j<q.length;j++)for(i=0;i<6;i++){
+ var prev=move(q[j],i,2);
+ if(d[prev]===undefined){d[prev]=d[q[j]]+1;q.push(prev)}
+}
+function show(mark){
+ var win=state===goal,ideal=d[boards[level]],gold=!help&&moves.length===ideal,k,b;
+ document.body.className=win?'solved':'';
+ text('steps',moves.length);text('distance',win?ideal:d[state]);text('rem',win?'本局最少':'最少还需');
+ text('goal',win?(level===5?'星鲸归海，灯火可亲。':'六轮月满，航路已开。'):'让六轮月同时变圆，为星鲸引航。');
+ text('note',win?(gold?'独立最短解 · 获得金星':help?'借助提示 · 完成归航':'已完成，还可以再少走 '+(moves.length-ideal)+' 步。'):mark>=0?'点 '+(mark+1)+' 号月亮'+(d[state]===1?'，就能让六轮月全满。':'，之后最少还需 '+(d[state]-1)+' 步。'):'点一轮月，它和左右两轮各前进一相。');
+ el('note').className=mark>=0?'tip':'';
+ el('undo').disabled=!moves.length;
+ text('next',level===5?'回到第一夜 ›':'下一夜 ›');
+ for(k=0;k<6;k++){
+  b=el('m'+(k+1));b.disabled=win;
+  b.className='moon p'+state[k]+(k===mark?' mark':'');
+  b.setAttribute('data-value',state[k]);
+  b.setAttribute('aria-label',(k+1)+'号'+['暗月','半月','满月'][state[k]]);
+ }
+ if(win)try{
+  var store='moonwake.chapters.1',log=JSON.parse(localStorage.getItem(store)||'{}'),code=boards[level];
+  log[code]=Math.max(log[code]||0,gold?2:1);
+  localStorage.setItem(store,JSON.stringify(log))
+ }catch(e){}
+}
+function start(n){el('chapters').selectedIndex=level=n;state=boards[n];moves=[];help=false;show()}
+function turn(k){if(state!==goal){moves.push(state);state=move(state,k,1);show()}}
+for(i=1;i<=6;i++)el('m'+i).onclick=function(){turn(+this.id.slice(1)-1)};
+el('undo').onclick=function(){if(moves.length){state=moves.pop();show()}};
+el('restart').onclick=function(){start(level)};
+el('next').onclick=function(){start((level+1)%6)};
+el('chapters').onchange=function(){start(this.selectedIndex)};
+el('hint').onclick=function(){var k;for(k=0;k<6;k++)if(d[move(state,k,1)]===d[state]-1){help=true;show(k);break}};
+start(0);document.body.setAttribute('data-loaded','yes')
+})();
+</script></html>
